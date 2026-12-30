@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050a12">
+<title>F.R.I.D.A.Y — MARK 85</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage">
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="fx"></canvas>
+
+  <div id="hud">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div class="scanline"></div>
+    <div class="vignette"></div>
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="reactor-mini">
+          <div class="reactor-core"></div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">F.R.I.D.A.Y.</div>
+          <div class="brand-sub">MARK 85 · NANOTECH</div>
+        </div>
+      </div>
+      <div class="telemetry">
+        <div class="tele-row"><span id="hudClock">--:--:--</span></div>
+        <div class="tele-row"><span id="hudFps">-- FPS</span></div>
+        <div class="tele-row"><span id="hudPower">PWR 100%</span></div>
+        <div class="tele-row"><span id="hudArmor">ARM 100%</span></div>
+      </div>
+    </div>
+
+    <div class="status-chip" id="statusChip">
+      <span class="dot"></span>
+      <span id="statusText">STANDBY</span>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">✊ <span>REPULSOR</span></div>
+      <div class="legend-item">✋ <span>AIM / LOCK</span></div>
+      <div class="legend-item">☝️ <span>ROCKETS</span></div>
+      <div class="legend-item">✋✋ <span>SHIELD</span></div>
+    </div>
+
+    <div class="hud-buttons">
+      <button id="scanBtn" class="hud-btn">SCAN</button>
+      <button id="shieldBtn" class="hud-btn">SHIELD</button>
+      <button id="flipBtn" class="hud-btn">FLIP CAM</button>
+      <button id="hitBtn" class="hud-btn">TAKE HIT</button>
+    </div>
+
+    <div class="subtitle" id="subtitle">
+      <span class="sub-tag">F.R.I.D.A.Y</span>
+      <span id="subText">Waiting for initialization...</span>
+    </div>
+  </div>
+
+  <div id="startScreen">
+    <div class="start-reactor">
+      <div class="sr-ring r1"></div>
+      <div class="sr-ring r2"></div>
+      <div class="sr-ring r3"></div>
+      <div class="sr-core"></div>
+    </div>
+    <h1>MARK 85</h1>
+    <p class="start-sub">NANOTECH COMBAT OS · F.R.I.D.A.Y.</p>
+
+    <div class="start-notes">
+      <div>✊ Genggam — Repulsor beam</div>
+      <div>✋ Telapak terbuka — Aim / lock (tidak menembak)</div>
+      <div>☝️ Telunjuk — Rockets away</div>
+      <div>✋✋ Dua telapak — Nanotech shield</div>
+      <div class="dim">Kamera depan/belakang · Nanotech self-repair aktif</div>
+    </div>
+
+    <button id="startBtn">INITIALIZE F.R.I.D.A.Y.</button>
+    <p class="start-warn">Wajib HTTPS / localhost · Izinkan kamera saat diminta</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
